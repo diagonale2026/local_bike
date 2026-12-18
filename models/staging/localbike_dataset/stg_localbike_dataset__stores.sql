@@ -3,4 +3,4 @@ select
 	store_name,
 	phone,
 	email
-from {{source('localbike_dataset','stores'}}
+from {{ source('localbike_dataset','stores')}}
