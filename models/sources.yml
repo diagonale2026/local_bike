@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: localbike_dataset
+    description: "Raw tables of the LocalBike dataset, loaded into BigQuery."
+    # Facultatif : à renseigner si le dataset BigQuery ne s'appelle pas localbike_dataset
+    # database: ton-projet-gcp
+    schema: localbike_dataset
+    tables:
+      - name: brands
+        description: "Raw bike brands."
+      - name: categories
+        description: "Raw product categories."
+      - name: customers
+        description: "Raw customers with their contact details and location."
+      - name: order_items
+        description: "Raw order lines: one row per product in an order."
+      - name: orders
+        description: "Raw orders placed by customers in a store."
+      - name: products
+        description: "Raw products with their brand, category and catalog price."
+      - name: staffs
+        description: "Raw staff members, with their store and manager."
+      - name: stocks
+        description: "Raw stock levels of each product in each store."
+      - name: stores
+        description: "Raw stores."
