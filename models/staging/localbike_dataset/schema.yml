@@ -1,0 +1,203 @@
+version: 2
+
+models:
+  - name: stg_localbike_dataset__brands
+    description: "Bike brands."
+    columns:
+      - name: brand_id
+        description: "Primary key, unique identifier for each brand."
+        data_tests:
+          - unique
+          - not_null
+      - name: brand_name
+        description: "Name of the brand."
+
+  - name: stg_localbike_dataset__categories
+    description: "Product categories."
+    columns:
+      - name: category_id
+        description: "Primary key, unique identifier for each category."
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name
+        description: "Name of the category."
+
+  - name: stg_localbike_dataset__customers
+    description: "Customers who place orders, with their location."
+    columns:
+      - name: customer_id
+        description: "Primary key, unique identifier for each customer."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_localbike_dataset__stores
+    description: "Stores where orders are placed and stock is held."
+    columns:
+      - name: store_id
+        description: "Primary key, unique identifier for each store."
+        data_tests:
+          - unique
+          - not_null
+      - name: store_name
+        description: "Name of the store."
+
+  - name: stg_localbike_dataset__staffs
+    description: "Staff members, each attached to a store and optionally to a manager."
+    columns:
+      - name: staff_id
+        description: "Primary key, unique identifier for each staff member."
+        data_tests:
+          - unique
+          - not_null
+      - name: store_id
+        description: "Foreign key linking the staff member to their store."
+        data_tests:
+          - relationships:
+              name: store_id_foreign_key_in_stg_localbike_dataset__staffs
+              arguments:
+                to: ref('stg_localbike_dataset__stores')
+                field: store_id
+      - name: manager_id
+        description: "Foreign key to the staff member who manages this person (null for the top manager)."
+        data_tests:
+          - relationships:
+              name: manager_id_foreign_key_in_stg_localbike_dataset__staffs
+              arguments:
+                to: ref('stg_localbike_dataset__staffs')
+                field: staff_id
+
+  - name: stg_localbike_dataset__products
+    description: "Products sold, with their brand, category and catalog price."
+    columns:
+      - name: product_id
+        description: "Primary key, unique identifier for each product."
+        data_tests:
+          - unique
+          - not_null
+      - name: brand_id
+        description: "Foreign key linking the product to its brand."
+        data_tests:
+          - relationships:
+              name: brand_id_foreign_key_in_stg_localbike_dataset__products
+              arguments:
+                to: ref('stg_localbike_dataset__brands')
+                field: brand_id
+      - name: category_id
+        description: "Foreign key linking the product to its category."
+        data_tests:
+          - relationships:
+              name: category_id_foreign_key_in_stg_localbike_dataset__products
+              arguments:
+                to: ref('stg_localbike_dataset__categories')
+                field: category_id
+      - name: list_price
+        description: "Catalog price of the product."
+
+  - name: stg_localbike_dataset__orders
+    description: "Orders placed by customers in a store, handled by a staff member."
+    columns:
+      - name: order_id
+        description: "Primary key, unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key linking the order to the customer."
+        data_tests:
+          - relationships:
+              name: customer_id_foreign_key_in_stg_localbike_dataset__orders
+              arguments:
+                to: ref('stg_localbike_dataset__customers')
+                field: customer_id
+      - name: store_id
+        description: "Foreign key linking the order to the store."
+        data_tests:
+          - relationships:
+              name: store_id_foreign_key_in_stg_localbike_dataset__orders
+              arguments:
+                to: ref('stg_localbike_dataset__stores')
+                field: store_id
+      - name: staff_id
+        description: "Foreign key linking the order to the staff member who handled it."
+        data_tests:
+          - relationships:
+              name: staff_id_foreign_key_in_stg_localbike_dataset__orders
+              arguments:
+                to: ref('stg_localbike_dataset__staffs')
+                field: staff_id
+      - name: order_status
+        description: "Current status of the order."
+        data_tests:
+          - accepted_values:
+              name: accepted_values_order_status
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+      - name: order_date
+        description: "Date the order was placed."
+      - name: required_date
+        description: "Date by which the customer expects the order."
+      - name: shipped_date
+        description: "Date the order was shipped, cast to date (null if not shipped yet)."
+
+  - name: stg_localbike_dataset__order_items
+    description: "Lines of each order: one row per product in an order."
+    columns:
+      - name: order_item_id
+        description: "Primary key, unique identifier for each order line: generated by concatenating order_id and item_id."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Foreign key linking the line to its order."
+        data_tests:
+          - relationships:
+              name: order_id_foreign_key_in_stg_localbike_dataset__order_items
+              arguments:
+                to: ref('stg_localbike_dataset__orders')
+                field: order_id
+      - name: item_id
+        description: "Line number of the item within the order."
+      - name: product_id
+        description: "Foreign key linking the line to the product sold."
+        data_tests:
+          - relationships:
+              name: product_id_foreign_key_in_stg_localbike_dataset__order_items
+              arguments:
+                to: ref('stg_localbike_dataset__products')
+                field: product_id
+      - name: quantity
+        description: "Number of units sold on this line."
+      - name: list_price
+        description: "Unit price at the time of sale."
+      - name: discount
+        description: "Discount applied to the line, as a fraction (0.10 = 10%)."
+
+  - name: stg_localbike_dataset__stocks
+    description: "Stock level of each product in each store."
+    columns:
+      - name: stock_id
+        description: "Primary key, unique identifier for each stock row: generated by concatenating store_id and product_id."
+        data_tests:
+          - unique
+          - not_null
+      - name: store_id
+        description: "Foreign key linking the stock to its store."
+        data_tests:
+          - relationships:
+              name: store_id_foreign_key_in_stg_localbike_dataset__stocks
+              arguments:
+                to: ref('stg_localbike_dataset__stores')
+                field: store_id
+      - name: product_id
+        description: "Foreign key linking the stock to its product."
+        data_tests:
+          - relationships:
+              name: product_id_foreign_key_in_stg_localbike_dataset__stocks
+              arguments:
+                to: ref('stg_localbike_dataset__products')
+                field: product_id
+      - name: quantity
+        description: "Number of units in stock."
