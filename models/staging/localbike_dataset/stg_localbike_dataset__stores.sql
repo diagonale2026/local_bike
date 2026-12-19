@@ -2,5 +2,9 @@ select
     store_id,
 	store_name,
 	phone,
-	email
+	email, 
+    street,
+    city,
+    state,
+    zip_code
 from {{ source('localbike_dataset','stores')}}
