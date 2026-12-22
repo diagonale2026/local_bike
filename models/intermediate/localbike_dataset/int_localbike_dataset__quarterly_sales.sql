@@ -18,7 +18,6 @@ select
   quarter, 
   quarterly_total_orders,
   round(quarterly_total_sales, 2) as quarterly_total_sales,
-  quarterly_previous_total_sales,
   round(safe_divide(quarterly_total_sales , quarterly_total_orders), 2) as quarterly_avg_basket,
   round(100 * safe_divide((quarterly_total_sales - quarterly_previous_total_sales) , quarterly_previous_total_sales), 2) as quarterly_sales_growth_pct,
   round(100 * safe_divide(quarterly_total_sales , sum(quarterly_total_sales) over(partition by quarter)), 2) as quarterly_sales_share_pct,
