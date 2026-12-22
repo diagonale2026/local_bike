@@ -6,7 +6,7 @@ select
     city,
     state,
 
-    -- Indicateurs commerciaux
+    -- Indicateurs pour commerciaux
     total_orders,
     total_sales,
     avg_basket,
