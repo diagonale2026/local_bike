@@ -1,0 +1,21 @@
+version: 2
+
+models:
+
+  - name: int_localbike_dataset__customer
+    description: "{{ doc('customer_description') }}"
+
+  - name: int_localbike_dataset__inventory
+    description: "{{ doc('inventory_description') }}"
+
+  - name: int_localbike_dataset__sales
+    description: "{{ doc('sales_description') }}"
+
+  - name: int_localbike_dataset__monthly_sales
+    description: "{{ doc('monthly_sales_description') }}"
+
+  - name: int_localbike_dataset__quarterly_sales
+    description: "{{ doc('quarterly_sales_description') }}"
+
+  - name: int_localbike_dataset__yearly_sales
+    description: "{{ doc('yearly_sales_description') }}"

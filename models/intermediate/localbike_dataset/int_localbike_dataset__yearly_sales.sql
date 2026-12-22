@@ -17,7 +17,6 @@ select
     year,
     yearly_total_orders,
     round(yearly_total_sales, 2) as yearly_total_sales,
-    yearly_previous_total_sales,
     round(100 * safe_divide((yearly_total_sales - yearly_previous_total_sales) , yearly_previous_total_sales), 2) as yearly_sales_growth_pct,
     round(100 * safe_divide(yearly_total_sales , sum(yearly_total_sales) over(partition by year)), 2) as yearly_sales_share_pct,
     round(safe_divide(yearly_total_sales , yearly_total_orders), 2) as yearly_avg_basket,

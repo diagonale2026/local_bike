@@ -1,0 +1,158 @@
+version: 2
+
+models:
+  - name: mrt_localbike_dataset__customer_performance
+    description: "{{ doc('customer_performance_description') }}"
+    columns:
+      - name: customer_id
+        description: "Customer identifier / Identifiant du client."
+      - name: first_name
+        description: "Customer first name / Prénom du client."
+      - name: last_name
+        description: "Customer last name / Nom du client."
+      - name: city
+        description: "Customer city / Ville du client."
+      - name: state
+        description: "Customer state / État du client."
+      - name: total_orders
+        description: "Total number of orders / Nombre total de commandes."
+      - name: total_sales
+        description: "Total customer sales / Chiffre d'affaires total du client."
+      - name: avg_basket
+        description: "Average basket value / Valeur moyenne du panier."
+      - name: first_order_date
+        description: "Date of the first order / Date de la première commande."
+      - name: last_order_date
+        description: "Date of the most recent order / Date de la dernière commande."
+      - name: recency_days
+        description: "Number of days since the customer's last order, relative to the latest date in the dataset / Nombre de jours depuis la dernière commande du client, par rapport à la date la plus récente du jeu de données."
+      - name: customer_sales_rank
+        description: "Customer ranking by total sales, highest first / Classement des clients par chiffre d'affaires décroissant."
+      - name: customer_frequency_rank
+        description: "Customer ranking by number of orders, highest first / Classement des clients par nombre de commandes décroissant."
+      - name: customer_sales_share_pct
+        description: "Customer share of total sales, as a percentage / Part du client dans le chiffre d'affaires total, en pourcentage."
+      - name: customer_status
+        description: "Indicates whether the customer has made a purchase / Indique si le client a effectué un achat."
+
+  - name: mrt_localbike_dataset__customer_segmentation
+    description: "{{ doc('customer_segmentation_description') }}"
+    columns:
+      - name: customer_id
+        description: "Customer identifier / Identifiant du client."
+      - name: first_name
+        description: "Customer first name / Prénom du client."
+      - name: last_name
+        description: "Customer last name / Nom du client."
+      - name: city
+        description: "Customer city / Ville du client."
+      - name: state
+        description: "Customer state / État du client."
+      - name: total_orders
+        description: "Total number of orders / Nombre total de commandes."
+      - name: total_sales
+        description: "Total customer sales / Chiffre d'affaires total du client."
+      - name: first_order_date
+        description: "Date of the first order / Date de la première commande."
+      - name: last_order_date
+        description: "Date of the most recent order / Date de la dernière commande."
+      - name: avg_basket
+        description: "Average basket value / Valeur moyenne du panier."
+      - name: recency_days
+        description: "Days since the customer's last order / Nombre de jours depuis la dernière commande du client."
+      - name: recency_score
+        description: "Recency quintile score from 1 to 5; higher is more recent / Score de récence de 1 à 5 ; un score élevé indique un achat plus récent."
+      - name: frequency_score
+        description: "Frequency quintile score from 1 to 5; higher means more orders / Score de fréquence de 1 à 5 ; un score élevé indique davantage de commandes."
+      - name: monetary_score
+        description: "Monetary quintile score from 1 to 5; higher means higher sales / Score monétaire de 1 à 5 ; un score élevé indique un chiffre d'affaires supérieur."
+      - name: rfm_score
+        description: "Concatenation of recency, frequency and monetary scores / Concaténation des scores de récence, fréquence et montant."
+      - name: customer_segment
+        description: "Business segment assigned from the RFM scores and purchase status / Segment métier attribué à partir des scores RFM et du statut d'achat."
+
+  - name: mrt_localbike_dataset__inventory_performance
+    description: "{{ doc('inventory_performance_description') }}"
+    columns:
+      - name: store_id
+        description: "Store identifier / Identifiant du magasin."
+      - name: store_name
+        description: "Store name / Nom du magasin."
+      - name: product_id
+        description: "Product identifier / Identifiant du produit."
+      - name: product_name
+        description: "Product name / Nom du produit."
+      - name: brand_name
+        description: "Brand name / Nom de la marque."
+      - name: category_name
+        description: "Product category / Catégorie du produit."
+      - name: stock_quantity
+        description: "Quantity currently in stock / Quantité actuellement en stock."
+      - name: list_price
+        description: "Product list price / Prix catalogue du produit."
+      - name: estimated_stock_value
+        description: "Estimated stock value: stock quantity multiplied by list price / Valeur estimée du stock : quantité en stock multipliée par le prix catalogue."
+      - name: store_stock_rank
+        description: "Stock-quantity ranking within each store, highest first / Classement des quantités en stock au sein de chaque magasin, par ordre décroissant."
+      - name: global_stock_rank
+        description: "Stock-quantity ranking across all stores, highest first / Classement des quantités en stock tous magasins confondus, par ordre décroissant."
+      - name: stock_value_share_pct
+        description: "Product share of total estimated stock value, as a percentage / Part du produit dans la valeur estimée totale du stock, en pourcentage."
+      - name: store_stock_value_share_pct
+        description: "Product share of its store's estimated stock value, as a percentage / Part du produit dans la valeur estimée du stock de son magasin, en pourcentage."
+
+  - name: mrt_localbike_dataset__product_performance
+    description: "{{ doc('product_performance_description') }}"
+    columns:
+      - name: product_id
+        description: "Product identifier / Identifiant du produit."
+      - name: product_name
+        description: "Product name / Nom du produit."
+      - name: brand_name
+        description: "Brand name / Nom de la marque."
+      - name: category_name
+        description: "Product category / Catégorie du produit."
+      - name: total_quantity
+        description: "Total quantity sold in completed orders / Quantité totale vendue dans les commandes terminées."
+      - name: total_sales
+        description: "Net sales after discounts for completed orders / Chiffre d'affaires net après remises pour les commandes terminées."
+      - name: avg_net_price
+        description: "Average net selling price per unit / Prix de vente net moyen par unité."
+      - name: top_rank
+        description: "Product ranking by total sales, highest first / Classement des produits par chiffre d'affaires décroissant."
+      - name: flop_rank
+        description: "Product ranking by total sales, lowest first / Classement des produits par chiffre d'affaires croissant."
+      - name: category_share_pct
+        description: "Category share of total product sales, as a percentage / Part de la catégorie dans le chiffre d'affaires total des produits, en pourcentage."
+      - name: brand_share_pct
+        description: "Brand share of total product sales, as a percentage / Part de la marque dans le chiffre d'affaires total des produits, en pourcentage."
+      - name: is_pricey_slow_seller
+        description: "True when the product is in the highest average-price quartile and the lowest quantity-sold quartile / Vrai lorsque le produit appartient au quartile supérieur de prix moyen et au quartile inférieur de quantité vendue."
+      - name: product_segment
+        description: "Product classification: Top 10, Bottom 10, Pricey Slow Seller or Regular Product / Classification du produit : Top 10, Bottom 10, Pricey Slow Seller ou Regular Product."
+
+  - name: mrt_localbike_dataset__store_performance
+    description: "{{ doc('store_performance_description') }}"
+    columns:
+      - name: periode_type
+        description: "Period granularity: month, quarter or year / Granularité de la période : mois, trimestre ou année."
+      - name: periode
+        description: "Period identifier stored as text / Identifiant de la période au format texte."
+      - name: store_id
+        description: "Store identifier / Identifiant du magasin."
+      - name: store_name
+        description: "Store name / Nom du magasin."
+      - name: total_orders
+        description: "Total number of orders for the period / Nombre total de commandes sur la période."
+      - name: total_sales
+        description: "Total sales for the period / Chiffre d'affaires total sur la période."
+      - name: previous_total_sales
+        description: "Sales for the previous period in the corresponding time series / Chiffre d'affaires de la période précédente dans la série temporelle correspondante."
+      - name: avg_basket
+        description: "Average basket value for the period / Panier moyen sur la période."
+      - name: sales_growth_pct
+        description: "Sales growth compared with the previous period, as a percentage / Croissance du chiffre d'affaires par rapport à la période précédente, en pourcentage."
+      - name: sales_share_pct
+        description: "Store share of total sales for the corresponding period, as a percentage / Part du magasin dans le chiffre d'affaires total de la période correspondante, en pourcentage."
+      - name: store_rank
+        description: "Store ranking by sales for the corresponding period / Classement des magasins selon le chiffre d'affaires de la période correspondante."

@@ -127,14 +127,13 @@ models:
               arguments:
                 to: ref('stg_localbike_dataset__staffs')
                 field: staff_id
-      - name: order_status
+      - name: order_status_label
         description: "Current status of the order."
         data_tests:
           - accepted_values:
               name: accepted_values_order_status
               arguments:
-                values: [1, 2, 3, 4]
-                quote: false
+                values: ['pending', 'processed', 'shipped', 'completed']
       - name: order_date
         description: "Date the order was placed."
       - name: required_date

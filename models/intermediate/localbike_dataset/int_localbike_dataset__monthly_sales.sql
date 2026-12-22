@@ -17,7 +17,6 @@ select
     month, 
     monthly_total_orders,
     monthly_total_sales,
-    monthly_previous_total_sales,
     round(safe_divide(monthly_total_sales , monthly_total_orders), 2) as monthly_avg_basket,
     round(100 * safe_divide((monthly_total_sales - monthly_previous_total_sales) , monthly_previous_total_sales), 2) as monthly_sales_growth_pct,
     round(100 * safe_divide(monthly_total_sales , sum(monthly_total_sales) over(partition by month)), 2) as monthly_sales_share_pct,

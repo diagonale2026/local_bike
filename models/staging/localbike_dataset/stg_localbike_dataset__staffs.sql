@@ -6,5 +6,5 @@ select
 	email,
     phone,
     active,
-    manager_id
+    safe_cast(manager_id as int64) as manager_id
 from {{ source('localbike_dataset', 'staffs') }}
